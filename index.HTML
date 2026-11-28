@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শুধুমাত্র মারিয়ার জন্য 💖✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff2e63;
+      --secondary: #ff758c;
+      --accent: #ffd166;
+      --glass-bg: rgba(25, 10, 35, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top left, #2b0938, #140520 50%, #090211 100%);
+      font-family: 'Hind Siliguri', sans-serif;
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+      padding: 20px;
+    }
+
+    /* অরোরা ও গ্লোয়িং ব্যাকগ্রাউন্ড অর্বস */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      animation: floatOrb 10s infinite alternate ease-in-out;
+    }
+    .orb-1 {
+      width: 320px;
+      height: 320px;
+      background: rgba(255, 46, 99, 0.45);
+      top: -80px;
+      left: -80px;
+    }
+    .orb-2 {
+      width: 350px;
+      height: 350px;
+      background: rgba(157, 78, 221, 0.4);
+      bottom: -100px;
+      right: -80px;
+      animation-delay: -5s;
+    }
+    .orb-3 {
+      width: 220px;
+      height: 220px;
+      background: rgba(255, 117, 140, 0.3);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -40px) scale(1.15); }
+    }
+
+    /* তারা ও হার্ট পার্টিকেল */
+    .particle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(105vh) scale(0.6) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.8; }
+      100% {
+        transform: translateY(-10vh) scale(1.2) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* মেইন গ্লাসমরফিজম কার্ড */
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 32px;
+      padding: 38px 28px 28px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 0 25px rgba(255, 46, 99, 0.15);
+      position: relative;
+      z-index: 10;
+      transition: all 0.5s ease;
+    }
+
+    /* স্টেপ ১: খাম / সারপ্রাইজ ওপেনার */
+    .envelope-box {
+      cursor: pointer;
+      padding: 20px 10px;
+    }
+
+    .envelope-icon {
+      font-size: 75px;
+      display: inline-block;
+      filter: drop-shadow(0 0 20px rgba(255, 46, 99, 0.7));
+      animation: pulseEnvelope 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseEnvelope {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.1) rotate(-4deg); }
+      75% { transform: scale(1.1) rotate(4deg); }
+    }
+
+    .tap-hint {
+      margin-top: 18px;
+      font-size: 1.15rem;
+      color: #ffd6e0;
+      font-weight: 500;
+    }
+
+    .open-btn {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #ff2e63, #ff758c);
+      color: #fff;
+      border: none;
+      padding: 13px 32px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      font-family: 'Hind Siliguri', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 46, 99, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 15px 30px rgba(255, 46, 99, 0.65);
+    }
+
+    /* স্টেপ ২: প্রপোজাল স্ক্রিন */
+    .proposal-box {
+      display: none;
+      animation: fadeScale 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeScale {
+      from { opacity: 0; transform: scale(0.88) translateY(15px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 46, 99, 0.2);
+      border: 1px solid rgba(255, 117, 140, 0.45);
+      color: #ff9ebb;
+      padding: 5px 16px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .title {
+      font-family: 'Galada', cursive;
+      font-size: 2.8rem;
+      background: linear-gradient(to right, #fff, #ff9ebb, #ffd166);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+      line-height: 1.25;
+      filter: drop-shadow(0 4px 12px rgba(255, 46, 99, 0.3));
+    }
+
+    .typing-text {
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: #f3e8ee;
+      min-height: 115px;
+      margin-bottom: 18px;
+      font-weight: 400;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      margin: 18px 0;
+    }
+
+    .main-question {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #ffd166;
+      margin-bottom: 26px;
+      text-shadow: 0 2px 12px rgba(255, 209, 102, 0.35);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      min-height: 56px;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff2e63, #ff5e7e);
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      font-family: 'Hind Siliguri', sans-serif;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(255, 46, 99, 0.5);
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 20;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 14px 35px rgba(255, 46, 99, 0.75);
+    }
+
+    #noBtn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e0d4dc;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 13px 26px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-family: 'Hind Siliguri', sans-serif;
+      border-radius: 50px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+
+    /* স্টেপ ৩: হ্যাঁ বলার পর সেলিব্রেশন */
+    .celebration-box {
+      display: none;
+      animation: fadeScale 0.7s ease;
+    }
+
+    .ring-glow {
+      font-size: 72px;
+      display: inline-block;
+      margin-bottom: 10px;
+      animation: heartbeat 1.3s infinite;
+      filter: drop-shadow(0 0 25px rgba(255, 209, 102, 0.8));
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.18); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.22); }
+    }
+
+    .celebration-box h2 {
+      font-family: 'Galada', cursive;
+      font-size: 2.2rem;
+      color: #ffd166;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .celebration-box p {
+      font-size: 1.1rem;
+      line-height: 1.85;
+      color: #f8edeb;
+      margin-bottom: 18px;
+    }
+
+    .promise-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 209, 102, 0.3);
+      border-radius: 18px;
+      padding: 14px 18px;
+      font-size: 0.98rem;
+      color: #ffe5ec;
+    }
+
+    .credit {
+      margin-top: 26px;
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.8px;
+    }
+
+    canvas#fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="container">
+    <!-- ধাপ ১: সারপ্রাইজ চিঠি -->
+    <div class="envelope-box" id="step1">
+      <div class="envelope-icon">💌</div>
+      <div class="tap-hint">মারিয়া, তোমার জন্য মনের ভেতর জমে থাকা ছোট্ট একটা চিঠি আছে...</div>
+      <button class="open-btn" id="openLetterBtn">চিঠিটি খুলে দেখো ✨</button>
+    </div>
+
+    <!-- ধাপ ২: মূল প্রপোজাল -->
+    <div class="proposal-box" id="step2">
+      <div class="badge">✨ হৃদয়ের গভীর থেকে ✨</div>
+      <h1 class="title">প্রিয় মারিয়া,</h1>
+      <div class="typing-text" id="typedMessage"></div>
+      <div class="divider"></div>
+      <div class="main-question">তুমি কি সারাজীবনের জন্য আমার হবে? 🌹</div>
+
+      <div class="actions">
+        <button id="yesBtn">হ্যাঁ, অবশ্যই! ❤️</button>
+        <button id="noBtn">না 🙈</button>
+      </div>
+    </div>
+
+    <!-- ধাপ ৩: হ্যাঁ বলার পর -->
+    <div class="celebration-box" id="step3">
+      <div class="ring-glow">💍❤️</div>
+      <h2>তোমাকে আমি অনেক ভালোবাসি মারিয়া!</h2>
+      <p>
+        আজকের এই মুহূর্তটা আমার জীবনের সবচেয়ে সুন্দর দিন হয়ে থাকল। হাজারো মানুষের ভিড়ে আমার চোখ শুধু তোমাকেই খুঁজেছে।
+      </p>
+      <div class="promise-card">
+        "কথা দিলাম, সুখে-দুঃখে সবসময় তোমার হাতটা শক্ত করে ধরে রাখব আর তোমার মুখের এই মিষ্টি হাসিটা কখনো ম্লান হতে দেব না।" ✨
+      </div>
+    </div>
+
+    <div class="credit">Create by JUBAYER</div>
+  </div>
+
+  <script>
+    // ব্যাকগ্রাউন্ড পার্টিকেলস (হার্ট ও তারা)
+    const icons = ['❤️', '💖', '✨', '🌸', '💕', '💫'];
+    setInterval(() => {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.innerText = icons[Math.floor(Math.random() * icons.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.fontSize = (Math.random() * 16 + 14) + 'px';
+      p.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 10000);
+    }, 450);
+
+    // টাইপরাইটার ইফেক্ট দিয়ে বাংলা মেসেজ
+    const fullText = "তোমাকে প্রথম দেখার পর থেকেই আমার প্রতিটা ভাবনা জুড়ে শুধু তুমি। তোমার মিষ্টি হাসি আর মায়াবী চোখ আমাকে প্রতিদিন নতুন করে প্রেমে ফেলে। আজ আর লুকিয়ে রাখতে পারছি না—তুমিই আমার জীবনের সবচেয়ে সুন্দর অনুভূতি।";
+    const typedEl = document.getElementById('typedMessage');
+    let charIdx = 0;
+
+    function typeWriter() {
+      if (charIdx < fullText.length) {
+        typedEl.innerHTML += fullText.charAt(charIdx);
+        charIdx++;
+        setTimeout(typeWriter, 38);
+      }
+    }
+
+    // চিঠি ওপেন বাটন
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const step3 = document.getElementById('step3');
+
+    document.getElementById('openLetterBtn').addEventListener('click', () => {
+      step1.style.display = 'none';
+      step2.style.display = 'block';
+      typeWriter();
+    });
+
+    // "না" বাটন পালানোর মজার লজিক
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const funnyTexts = [
+      'সত্যিই না? 🥺',
+      'আরেকবার ভাবো মারিয়া!',
+      'মনটা ভেঙে যাবে তো 💔',
+      'হ্যাঁ বাটনটা অনেক সুন্দর! 😊',
+      'না বলার সুযোগ নেই 😜',
+      'প্লিজ হ্যাঁ বলে দাও না! 😭'
+    ];
+    let dodgeCount = 0;
+
+    function dodgeButton() {
+      const padding = 25;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const x = Math.max(padding, Math.floor(Math.random() * maxX));
+      const y = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+      noBtn.style.zIndex = '100';
+      noBtn.innerText = funnyTexts[dodgeCount % funnyTexts.length];
+
+      dodgeCount++;
+      const scale = Math.min(1 + dodgeCount * 0.09, 1.65);
+      yesBtn.style.transform = `scale(${scale})`;
+    }
+
+    noBtn.addEventListener('mouseover', dodgeButton);
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      dodgeButton();
+    });
+
+    // "হ্যাঁ" ক্লিক করলে আতশবাজি ও হার্ট কনফেটি
+    yesBtn.addEventListener('click', () => {
+      step2.style.display = 'none';
+      noBtn.style.display = 'none';
+      step3.style.display = 'block';
+      launchCelebration();
+    });
+
+    // ক্যানভাস কনফেটি ও হার্ট বিস্ফোরণ
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let confetti = [];
+    function launchCelebration() {
+      const colors = ['#ff2e63', '#ffd166', '#ff758c', '#06d6a0', '#c77dff', '#ffffff'];
+      for (let i = 0; i < 180; i++) {
+        confetti.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          vx: (Math.random() - 0.5) * 16,
+          vy: (Math.random() - 0.7) * 16,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          gravity: 0.22,
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 10
+        });
+      }
+      renderFX();
+    }
+
+    function renderFX() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confetti.forEach((c) => {
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += c.gravity;
+        c.rotation += c.rotSpeed;
+
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate((c.rotation * Math.PI) / 180);
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+        ctx.restore();
+
+        if (c.y > canvas.height + 20) {
+          c.y = -10;
+          c.x = Math.random() * canvas.width;
+          c.vy = Math.random() * 3 + 2;
+        }
+      });
+      requestAnimationFrame(renderFX);
+    }
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
